@@ -9,6 +9,7 @@ function wind() { const s = A.createBufferSource(), f = A.createBiquadFilter(), 
 export const play = (n, v = 1, p = 1) => { if (!A || !on) return; const t = A.currentTime + .01; ({
   whoosh: () => nz(t, .38, 260 * p, 900 * p, .8, .5 * v, .12),
   hit: () => { tone(t, .5, 92 * p, 30, 1 * v); nz(t, .22, 900, 160, .7, 1.1 * v); nz(t, .06, 2600, 900, .6, .5 * v); },
+  impact: () => { nz(t, .035, 3400, 1500, .5, 1.3 * v, .001); tone(t, .75, 118 * p, 24, 1.7 * v); tone(t + .012, .3, 210 * p, 60, .7 * v, 'triangle'); nz(t, .20, 1250 * p, 180, .6, 1.7 * v, .002); nz(t + .03, .42, 420 * p, 70, .7, 1.2 * v, .004); for (let i = 0; i < 4; i++) nz(t + .02 + Math.random() * .1, .05, 900 + Math.random() * 1700, 400, 3, .45 * v); nz(t + .05, .7, 5200, 2400, .7, .20 * v, .03); },
   heavy: () => { tone(t, 1.1, 78 * p, 21, 1.5 * v); nz(t, .55, 700, 70, .5, 1.6 * v); nz(t, 1.5, 180, 50, .5, .8 * v); },
   block: () => { tone(t, .25, 150, 70, .6 * v); nz(t, .14, 1500, 500, 2, .7 * v); },
   step: () => { tone(t, .4, 58, 26, .55 * v); nz(t, .25, 220, 60, .7, .5 * v); },
