@@ -2,7 +2,7 @@
 import * as T from 'three';
 import { Monster } from './monster.js';
 import { play } from './sound.js';
-const V = (x, y, z) => new T.Vector3(x, y, z), GAP = 19, UP = new T.Vector3(0, 1, 0), ease = x => x * x * (3 - 2 * x);
+const V = (x, y, z) => new T.Vector3(x, y, z), GAP = 21.5, UP = new T.Vector3(0, 1, 0), ease = x => x * x * (3 - 2 * x);
 export const MOVE_NAMES = { punch: 'Punch', slam: 'Double slam', claw: 'Claw', throw: 'Car throw', block: 'Block', dodge: 'Dodge', rest: 'Rest' };
 export class Director {
   constructor(w, city, ui) { this.th = 0; this.mid = V(0, 0, 0); this.clock = 0; const sh = w.shot; w.shot = (p, l, ...r) => { if (!this.world) { p = p.clone().applyAxisAngle(UP, this.th).add(this.mid); l = l.clone().applyAxisAngle(UP, this.th).add(this.mid); } if (Math.abs(p.x) > 20 && Math.abs(p.z) > 20) { if (Math.abs(p.z) > Math.abs(p.x)) p.x = Math.sign(p.x) * 20; else p.z = Math.sign(p.z) * 20; } sh(p, l, ...r); }; this.w = w; this.c = city; this.ui = ui; this.m = [null, null]; this.time = 1; this.slow = 0; this.stop = 0; this.waits = []; this.fx = []; this.angle = 0; this.idle = true; this.t = 0; this.mk(); const sc = w.scene; this.aura = [0, 1].map(() => { const l = new T.PointLight(0xff5a1a, 0, 48, 1.6); sc.add(l); return l; }); w.focus = () => this.m[0] && this.m[1] ? this.m[0].point('body').lerp(this.m[1].point('body'), this.eye ?? .5) : null; city.onCrash = (p, k) => play('crash', .4 * k); w.solid = p => city.buildings.some(b => Math.abs(p.x - b.x) < b.w / 2 + 1 && Math.abs(p.z - b.z) < b.d / 2 + 1 && p.y < b.h + 2); }
@@ -75,7 +75,7 @@ export class Director {
     }
   }
   // the camera stays with the one that was hit; when it lies on the ground, cut to a low shot along the street so no building is in the way
-  chase(v, o) { if (v.clip?.name === 'wall') return; const q = this.L(v.point('body')), h = this.L(v.point('head')), op = this.L(o.pos), cl = v.clip; let lying = !!(cl && ((cl.name === 'down' && cl.t > .40 && cl.t < 2.5) || (cl.name === 'ko' && cl.t > 1.95))) || !!(v.dead && !cl), d = v === this.m[1] ? 1 : -1, c = (q.x + h.x) / 2, eye = V(c - d * 27, 13, 19.2); if (lying && !this.wasLying && this.L(o.point('body')).setY(13).distanceTo(eye) < 29) lying = false; const cut = lying !== !!this.wasLying; this.wasLying = lying;
+  chase(v, o) { if (v.clip?.name === 'wall') return; const q = this.L(v.point('body')), h = this.L(v.point('head')), op = this.L(o.pos), cl = v.clip; let lying = !!(cl && ((cl.name === 'down' && cl.t > .40) || (cl.name === 'getup' && cl.t < 1.5) || (cl.name === 'ko' && cl.t > 1.95))) || !!(v.dead && !cl), d = v === this.m[1] ? 1 : -1, c = (q.x + h.x) / 2, eye = V(c - d * 27, 13, 19.2); if (lying && !this.wasLying && this.L(o.point('body')).setY(13).distanceTo(eye) < 29) lying = false; const cut = lying !== !!this.wasLying; this.wasLying = lying;
     if (lying) { this.w.shot(eye, V(c - d * 3, 5.5, 0), 57, 3, cut); return; }
     const lo = Math.min(q.x, h.x, op.x), hi = Math.max(q.x, h.x, op.x), x = (lo + hi) / 2, low = q.y < 13; this.w.shot(V(x * .75, low ? 9 : 11, Math.min(66, 24 + (hi - lo) * .66)), V(x, low ? 10.5 : 14, 0), 47, 3.8, cut); }
   // fire in the middle, dark smoke rolls out of it a moment later

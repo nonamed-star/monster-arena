@@ -32,3 +32,7 @@ API keys stay in the browser tab and go only to the AI you choose. They are neve
 - Building walls, light, textures and scanned street objects: [Poly Haven](https://polyhaven.com) (CC0)
 - 3D: [three.js](https://threejs.org) (MIT), Claude API library: [Anthropic SDK](https://github.com/anthropics/anthropic-sdk-typescript) (MIT). Licences are in `lib/`.
 - Monsters, city, animation and sounds are made with code.
+
+## Movement data
+
+The monsters move with recorded human motion. The data used in this project was obtained from mocap.cs.cmu.edu. The database was created with funding from NSF EIA-0196217.
