@@ -65,7 +65,7 @@ export class Director {
   fireball(q, color, k) { for (const [n, size, sp, life, br] of [[10, 6.5, 4, .55, 3.4], [14, 4.2, 10, .75, 2.8], [16, 2.0, 24, .6, 3.2]]) this.c.puff(q, n, { size: size * k, spread: 5 * k, speed: sp, life, alpha: .85, color, bright: br, glow: 1, up: 6, grow: .7 });
     let n = 0; this.run(.7, u => { while (n < u * 26) { n++; const o = V(Math.random() - .5, Math.random() - .3, Math.random() - .5).multiplyScalar(13 * k * (.4 + u)); this.c.puff(q.clone().add(o), 1, { size: (3.5 + Math.random() * 4.5) * k, spread: 2, speed: 5, life: 2.2 + Math.random() * 1.8, alpha: .42, color: 0x2e2a28, bright: .8, up: 7, grow: 1.5 }); } }); }
   // wait until the other one stands again and has walked back to its place
-  async settle(i) { const m = this.m[i]; for (let n = 0; n < 60 && !m.dead && (m.clip || m.pos.distanceTo(m.home) > 1.2); n++) await this.wait(.08); }
+  async settle(i) { const m = this.m[i]; for (let n = 0; n < 60 && !m.dead && (m.clip || m.pos.distanceTo(m.home) > 5); n++) await this.wait(.08); }
   glow(p, c, k) { this.w.glow.position.copy(p); this.w.glow.color.copy(c); this.w.glow.intensity = k; }
   shield(i, on) { const s = this.shell[i], m = this.m[i]; if (on) { s.visible = true; s.material.uniforms.c.value.set(m.d.glow); play('shield'); this.run(4.4, u => { const q = m.pos; s.position.set(q.x, 14, q.z); s.scale.set(14, 17, 14); s.material.uniforms.a.value = Math.min(1, u * 9) * Math.min(1, (1 - u) * 6); s.material.uniforms.t.value = this.t; if (u === 1) s.visible = false; }); } }
   async round(rec, max) {
