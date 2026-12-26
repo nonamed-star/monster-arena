@@ -29,6 +29,6 @@ API keys stay in the browser tab and go only to the AI you choose. They are neve
 
 ## Credits
 
-- Building walls, light and textures: [Poly Haven](https://polyhaven.com) (CC0)
+- Building walls, light, textures and scanned street objects: [Poly Haven](https://polyhaven.com) (CC0)
 - 3D: [three.js](https://threejs.org) (MIT), Claude API library: [Anthropic SDK](https://github.com/anthropics/anthropic-sdk-typescript) (MIT). Licences are in `lib/`.
 - Monsters, city, animation and sounds are made with code.
