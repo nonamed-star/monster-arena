@@ -82,7 +82,7 @@ export class Director {
   glow(p, c, k) { this.w.glow.position.copy(p); this.w.glow.color.copy(c); this.w.glow.intensity = k; }
   shield(i, on) { const s = this.shell[i], m = this.m[i]; if (on) { s.visible = true; s.material.uniforms.c.value.set(m.d.glow); play('shield'); this.run(4.4, u => { const q = m.pos; s.position.set(q.x, 14, q.z); s.scale.set(14, 17, 14); s.material.uniforms.a.value = Math.min(1, u * 9) * Math.min(1, (1 - u) * 6); s.material.uniforms.t.value = this.t; if (u === 1) s.visible = false; }); } }
   async round(rec, max) {
-    this.idle = false; this.fell = false; this.follow = -1; this.max = max; let beat = -1; const ev = rec.events;
+    const hud = document.querySelector('#hud'); hud?.classList.remove('quiet'); this.run(4.5, u => { if (u === 1 && !this.koDone) hud?.classList.add('quiet'); }); this.idle = false; this.koDone = false; this.fell = false; this.follow = -1; this.max = max; let beat = -1; const ev = rec.events;
     for (let k = 0; k < ev.length; k++) { const e = ev[k], i = e.who, m = this.m[i], foe = this.m[1 - i]; if (e.beat !== beat) { beat = e.beat; this.ui.beat(beat, rec.picks); await this.wait(.25); }
       if (e.type === 'fizzle') { this.ui.say(`${m.d.monster_name}: ${e.text}. It punches instead.`); await this.wait(.7); }
       else if (e.type === 'stunned') { m.frozen = true; this.cam('face', i); this.ui.banner(i, 'Frozen!'); await this.wait(1.3); m.frozen = false; play('ice', .7); this.c.debris(m.point('body'), V(0, 1, 0), 22, 9, .5, 0xcfe8f7); await this.wait(.3); }
@@ -91,8 +91,8 @@ export class Director {
       else if (e.type === 'rest') { this.ui.banner(i, 'Rest'); m.play('rest'); play('heal', .6); this.cam('face', i); this.ui.bars(e.hp, e.energy); await this.wait(1.7); }
       else if (e.type === 'heal') { play('heal'); this.ui.heal(m.point('head'), e.amount); this.ui.bars(e.hp, e.energy); await this.wait(.5); }
       else if (e.type === 'burn' || e.type === 'cost') { m.u.flash.value = .8; this.ui.damage(m.point('body'), e.damage, e.type === 'burn' ? 'burn' : 'cost'); this.ui.bars(e.hp, e.energy); await this.wait(.4); }
-      if (e.hp.some(h => h <= 0)) { const d = e.hp[0] <= 0 ? 0 : 1; await this.fall(d); if (e.hp[1 - d] <= 0) await this.fall(1 - d); this.ui.bars(rec.hp, e.energy); return; } }
-    this.ui.beat(-1); this.idle = true; this.follow = -1; this.m.forEach(m => { m.frozen = false; }); await this.wait(.5);
+      if (e.hp.some(h => h <= 0)) { const d = e.hp[0] <= 0 ? 0 : 1; await this.fall(d); if (e.hp[1 - d] <= 0) await this.fall(1 - d); this.ui.bars(rec.hp, e.energy); await this.wait(.1); hud?.classList.remove('quiet'); this.koDone = true; return; } }
+    hud?.classList.remove('quiet'); this.ui.beat(-1); this.idle = true; this.follow = -1; this.m.forEach(m => { m.frozen = false; }); await this.wait(.5);
   }
   async fall(i) { const m = this.m[i]; this.w.lightning(); setTimeout(() => play('thunder', 1.2), 250); this.slow = 1.6; m.play('ko'); play('roar', .7, m.d.base === 'beast' ? .7 : 1.05); this.cam('low', 1 - i); await this.wait(1.0); this.follow = i; await this.wait(1.35); const f = m.pos.clone().add(this.P(i ? 14 : -14, 0, 0)), x = f.x; play('stomp', 1.3); this.w.shake = 2.2; this.c.crater(x, f.z, 13); this.c.jolt(x, f.z, 90, 14); this.c.puff(V(x, 1, f.z), 46, { size: 9, speed: 30, spread: 20, life: 4, alpha: .28 }); await this.wait(1.4); }
   async intro(i) { this.idle = false; const m = this.m[i]; this.cam('face', i); await this.wait(.7); m.play('roar'); await this.wait(.75); play('roar', 1, m.d.base === 'beast' ? .8 : 1.15); this.w.shake = .8; this.ui.name(i); await this.wait(2.3); this.idle = true; }

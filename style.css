@@ -37,3 +37,5 @@ dialog{background:#171a1d;color:var(--ink);border:1px solid var(--line);border-r
 #load{position:fixed;inset:0;display:grid;place-content:center;text-align:center;background:var(--bg);transition:opacity .6s}#load h1{margin:0;font-size:clamp(38px,7vw,74px)}#load p{color:var(--dim);margin:6px 0 0}#load.off{opacity:0;pointer-events:none}
 @media(max-width:720px){.seats{grid-template-columns:1fr}.sheet{padding:18px 16px}#hud{gap:8px;padding-inline:10px}.who{display:block}.ai{display:block;font-size:13px}.think{font-size:13px;padding:6px 8px}#round b{font-size:30px}#round{min-width:44px}.en{width:80%}#banner{bottom:24%}#talk{bottom:16%}#help{display:none}}
 @media(prefers-reduced-motion:reduce){.dmg{animation-duration:1.6s}.think.wait::after{animation:none;content:"..."}}
+#hud .think { transition: opacity .6s; }
+#hud.quiet .think { opacity: 0 !important; }
