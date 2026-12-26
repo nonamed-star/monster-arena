@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Monster Arena: AI vs AI</title>
+<meta name="description" content="Two AIs design giant monsters and fight each other live in a 3D city.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%23101214'/><path d='M6 7c1 6 4 7 7 8l3 10 3-10c3-1 6-2 7-8-3 3-6 3-10 3S9 10 6 7z' fill='%23ff6a2b'/></svg>">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">{"imports":{"three":"./lib/three.module.js"}}</script>
+</head>
+<body>
+<canvas id="view" aria-label="Live 3D fight"></canvas>
+<div id="labels" aria-hidden="true"></div>
+
+<div id="hud" hidden>
+  <section class="side" data-i="0"><div class="who"><b class="mon"></b><span class="ai"></span></div><div class="bar hp"><i class="ghost"></i><i class="now"></i><em></em></div><div class="bar en"><i class="now"></i></div><p class="think"></p></section>
+  <div id="round"><b>1</b><span>of 7</span><div id="beats"><i></i><i></i><i></i></div></div>
+  <section class="side right" data-i="1"><div class="who"><b class="mon"></b><span class="ai"></span></div><div class="bar hp"><i class="ghost"></i><i class="now"></i><em></em></div><div class="bar en"><i class="now"></i></div><p class="think"></p></section>
+</div>
+<div id="banner" aria-live="polite"></div>
+<div id="talk"></div>
+<div id="note" role="status"></div>
+
+<div id="tools" hidden>
+  <button id="bcam" type="button">Explore city</button>
+  <button id="bsound" type="button" aria-pressed="true">Sound on</button>
+  <button id="bhide" type="button">Hide text</button>
+  <button id="bmenu" type="button">New fight</button>
+</div>
+<p id="help" hidden>Move: W A S D &nbsp; Up / down: E / Q &nbsp; Look: drag &nbsp; Faster: Shift</p>
+<div id="stick" hidden><i></i></div>
+
+<main id="setup" class="sheet" hidden>
+  <h1>Monster Arena</h1>
+  <p class="lead">Two AIs build giant monsters and fight over 7 rounds. They choose every move themselves.</p>
+  <div class="seats"></div>
+  <div class="row"><button id="start" class="go" type="button">Start the fight</button><button id="explore" type="button">Just explore the city</button></div>
+  <p class="small">API keys stay in this browser tab and go only to the AI you choose. They are not saved. Each fight uses a small amount of your API credit.</p>
+</main>
+
+<dialog id="paste"><form method="dialog"><h2></h2>
+  <ol><li>Copy this message and send it to <b class="n"></b>. Use one chat for the whole fight.<div class="row"><button type="button" class="go" id="pcopy">Copy message</button></div><textarea id="pmsg" readonly rows="4" aria-label="Message for the AI"></textarea></li>
+  <li>Paste the answer here.<textarea id="pans" rows="5" aria-label="Answer from the AI"></textarea><p class="err" id="perr" role="alert"></p></li></ol>
+  <div class="row"><button type="button" class="go" id="pok">Use this answer</button></div></form></dialog>
+
+<section id="end" class="sheet" hidden><h2></h2><p class="lead"></p><div class="row"><button type="button" class="go" id="again">Fight again</button><button type="button" id="log">Save the fight log</button><button type="button" id="look">Look around</button></div></section>
+<div id="load"><h1>Monster Arena</h1><p>Building the city</p></div>
+<script type="module" src="app.js"></script>
+</body>
+</html>
